@@ -23,7 +23,7 @@ export const profile = {
     { ability: '跨產業的產品經驗', value: 6, suffix: '', unit: '年', desc: '電商、B2B SaaS、AI、金融科技、工業設備', href: '/experience/', cta: '看經歷' },
     { ability: '做過的專案作品', value: 'works', suffix: '', unit: '個', desc: '正職、個人產品、接案與競賽', href: '/work/', cta: '看作品' },
     { ability: '為產品結果負責', value: 500, suffix: '+', unit: '家', desc: 'BIRSE 電商客戶，每年營收破百萬', href: '/work/birse/', cta: '看案例' },
-    { ability: '用 AI 快速做出產品', value: 3, suffix: 'k+', unit: '位', desc: 'Woohop 使用者，每個遊戲都是我用 AI 做的', href: '/work/web100/', cta: '看案例' },
+    { ability: '用 AI 快速做出產品', value: 4.4, suffix: 'k+', unit: '位', desc: 'Woohop 使用者，每個遊戲都是我用 AI 做的', href: '/work/web100/', cta: '看案例' },
   ],
 };
 
@@ -56,7 +56,7 @@ export const experience: Job[] = [
           '一人包辦產品規劃、UI/UX 設計、開發、數據分析與 Threads 社群經營',
           '產品規劃：訂下兩年成長目標與每季檢查點，每週排任務，到檢查點看數據決定下一步',
           '設計與開發：用 Claude Code 做出多人房間型遊戲，掃 QR code 就能加入，支援 8 種語言；從遊戲合集改版成給帶領者用的破冰工具箱',
-          '數據與成長：串接 GA4 自動產出週報，追蹤主持人數、搜尋流量與社群導流；上線至今 3k+ 位使用者、每月 1.9k+ 位活躍使用者',
+          '數據與成長：串接 GA4 自動產出週報，追蹤主持人數、搜尋流量與社群導流；上線至今 4.4k+ 位使用者、每月 3.1k+ 位活躍使用者',
           '社群經營：一週發 5～6 篇 Threads，自己做自動排程發文工具，連結帶 UTM 追蹤導流成效',
           'AI 工作流程：把開發、社群、數據分給三個 AI 助理，進度統一回報到 Notion，我負責審核與決策',
         ],

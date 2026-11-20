@@ -11,7 +11,7 @@ export const profile = {
     { ability: 'Product experience across industries', value: 6, suffix: '', unit: 'years', desc: 'E-commerce, B2B SaaS, AI, fintech and industrial equipment', href: '/experience/', cta: 'See experience' },
     { ability: 'Projects delivered', value: 'works', suffix: '', unit: 'projects', desc: 'In-house products, side projects, freelance and competitions', href: '/work/', cta: 'See work' },
     { ability: 'Owning product results', value: 500, suffix: '+', unit: 'clients', desc: 'E-commerce clients on BIRSE, earning US$30K+ in annual recurring revenue', href: '/work/birse/', cta: 'Read case' },
-    { ability: 'Shipping fast with AI', value: 3, suffix: 'k+', unit: 'users', desc: 'On Woohop, where I built every game with AI', href: '/work/web100/', cta: 'Read case' },
+    { ability: 'Shipping fast with AI', value: 4.4, suffix: 'k+', unit: 'users', desc: 'On Woohop, where I built every game with AI', href: '/work/web100/', cta: 'Read case' },
   ],
 };
 
@@ -30,7 +30,7 @@ export const experience: Job[] = [
           'Run every part of the product alone: planning, UI/UX design, development, analytics and Threads marketing',
           'Product planning: set a two-year growth goal with quarterly checkpoints, plan work weekly and use data at each checkpoint to decide what comes next',
           'Design & development: built multiplayer room games with Claude Code that players join by scanning a QR code, in 8 languages; redesigned the game collection into a toolkit for group leaders',
-          'Data & growth: connected GA4 to generate weekly reports tracking hosts, search traffic and social referrals; 3k+ users since launch and 1.9k+ monthly active users',
+          'Data & growth: connected GA4 to generate weekly reports tracking hosts, search traffic and social referrals; 4.4k+ users since launch and 3.1k+ monthly active users',
           'Social media: publish 5–6 Threads posts a week through a scheduling tool I built, with UTM links to measure referrals',
           'AI workflow: split development, social and analytics across three AI assistants that report progress to Notion, while I review and decide',
         ],
