@@ -158,7 +158,6 @@ export const experience: Job[] = [
     duration: '9 個月',
     title: '產品設計師',
     company: '旗津窯文化藝術股份有限公司',
-    companyUrl: 'https://www.1300porcelain.com/',
     meta: '陶瓷製品製造業・品牌 1300',
     summary: '實體產品設計，以及大型裝置藝術專案。',
     projects: [

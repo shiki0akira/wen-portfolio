@@ -132,7 +132,6 @@ export const experience: Job[] = [
     duration: '9 mos',
     title: 'Product Designer',
     company: '1300 Porcelain',
-    companyUrl: 'https://www.1300porcelain.com/',
     meta: 'Premium porcelain brand',
     summary: 'Physical product design and large-scale art installations.',
     projects: [
