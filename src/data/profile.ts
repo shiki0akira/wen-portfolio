@@ -4,13 +4,14 @@
 export const profile = {
   nameZh: '張品妏',
   nameEn: 'Pin Wen Zhang',
-  title: 'UI/UX Designer & Product Planner',
-  tagline: '把模糊的需求，變成真正上線的產品。',
+  title: 'Product Manager｜產品經理',
+  // Home page first screen.
+  tagline: '從客戶問題出發，把產品做到上線，再用數據決定下一步。',
+  subline: '6 年軟體產品經驗，UX 出身。做過 B2B SaaS、電商、AI 與工業系統。',
   motto: '“Be transformed by the renewing of your mind.”',
   // Portrait for the About page, e.g. '/images/about/portrait.webp'. Empty = no photo.
   photo: '/images/about/portrait.webp',
-  location: '可遠端合作',
-  status: '接案中',
+  location: '可遠端工作',
   email: 'shiki0akira@gmail.com',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wen-zhang-designer' },
@@ -18,12 +19,12 @@ export const profile = {
     { label: 'GitHub', href: 'https://github.com/shiki0akira' },
     { label: 'Threads', href: 'https://www.threads.com/@pin._.wen' },
   ],
-  // Home page: each ability backed by one piece of evidence. value 'works' = number of work pages.
+  // Home page: each ability backed by one piece of evidence.
   proofs: [
-    { ability: '跨產業的產品經驗', value: 6, suffix: '', unit: '年', desc: '電商、B2B SaaS、AI、金融科技、工業設備', href: '/experience/', cta: '看經歷' },
-    { ability: '做過的專案作品', value: 'works', suffix: '', unit: '個', desc: '正職、個人產品、接案與競賽', href: '/work/', cta: '看作品' },
-    { ability: '為產品結果負責', value: 500, suffix: '+', unit: '家', desc: 'BIRSE 電商客戶，每年營收破百萬', href: '/work/birse/', cta: '看案例' },
-    { ability: '用 AI 快速做出產品', value: 4.4, suffix: 'k+', unit: '位', desc: 'Woohop 使用者，每個遊戲都是我用 AI 做的', href: '/work/web100/', cta: '看案例' },
+    { ability: '為產品結果負責', value: 500, suffix: '+', unit: '家', desc: 'BIRSE 累積電商客戶，每年營收破百萬', href: '/work/birse/', cta: '看案例' },
+    { ability: '從 0 做到有人用', value: 25, suffix: 'k+', unit: '位', desc: 'Woohop 累計使用者，每月 10k+ 位活躍（截至 2026/12）', href: '/work/web100/', cta: '看案例' },
+    { ability: '短時間完成改版', value: 2, suffix: '', unit: '個月', desc: '完成原本開發一年的 WMS 倉儲系統改版', href: '/work/wms/', cta: '看案例' },
+    { ability: '軟體產品經驗', value: 6, suffix: '', unit: '年', desc: 'B2B SaaS、電商、AI 與工業系統', href: '/experience/', cta: '看經歷' },
   ],
 };
 
@@ -44,19 +45,19 @@ export type Job = {
 export const experience: Job[] = [
   {
     period: '2026/6 — 現在',
-    title: 'UI/UX 設計師・獨立產品開發',
+    title: '獨立產品開發（Woohop）',
     company: '自由工作者',
     meta: '遠端',
-    summary: '接 UI/UX 設計案，同時一個人經營自己的產品 Woohop：從產品規劃、設計、開發到社群經營。',
+    summary: '一個人經營自己的產品 Woohop：從產品規劃、設計、開發到成長。另承接 UI/UX 設計案。',
     projects: [
       {
         name: '個人產品：Woohop 破冰遊戲工具箱',
         work: 'web100',
         points: [
           '一人包辦產品規劃、UI/UX 設計、開發、數據分析與 Threads 社群經營',
-          '產品規劃：訂下兩年成長目標與每季檢查點，每週排任務，到檢查點看數據決定下一步',
+          '產品規劃：設定成長目標，並拆成每季檢查點；每週排任務，到檢查點看數據決定下一步',
           '設計與開發：用 Claude Code 做出多人房間型遊戲，掃 QR code 就能加入，支援 8 種語言；從遊戲合集改版成給帶領者用的破冰工具箱',
-          '數據與成長：串接 GA4 自動產出週報，追蹤主持人數、搜尋流量與社群導流；上線至今 4.4k+ 位使用者、每月 3.1k+ 位活躍使用者',
+          '數據與成長：串接 GA4 自動產出週報，追蹤主持人數、搜尋流量與社群導流；累計 25k+ 位使用者、每月 10k+ 位活躍使用者（截至 2026/12）',
           '社群經營：一週發 5～6 篇 Threads，自己做自動排程發文工具，連結帶 UTM 追蹤導流成效',
           'AI 工作流程：把開發、社群、數據分給三個 AI 助理，進度統一回報到 Notion，我負責審核與決策',
         ],
@@ -180,6 +181,21 @@ export const skills = [
     tags: ['競品分析', '規格撰寫', '使用者測試'],
   },
   {
+    name: '數據與 SEO',
+    desc: '用 GA4 看使用者行為，用 Search Console 處理搜尋排名與多語系頁面。',
+    tags: ['GA4', 'Search Console', 'SEO'],
+  },
+  {
+    name: '團隊協作',
+    desc: '用 GitHub Issue 追蹤需求，熟悉 Scrum 流程。',
+    tags: ['Scrum', 'JIRA', 'GitHub'],
+  },
+  {
+    name: '懂技術',
+    desc: '會寫 HTML、CSS，會自己部署網站，能直接和工程師討論做法。',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Git'],
+  },
+  {
     name: 'UI/UX 設計',
     desc: '從線框圖、原型到設計規範，擅長 B2B 系統、電商與金融產品。',
     tags: ['Figma', 'Prototype', 'Design System'],
@@ -188,21 +204,6 @@ export const skills = [
     name: '用 AI 做產品',
     desc: '先和 AI 討論規則、寫成規格，再交給 Claude Code 實作，最後由我測試驗收。也用 NotebookLM、Gemini 整理資料和做研究。',
     tags: ['Claude Code', 'Gemini', 'NotebookLM', 'MCP'],
-  },
-  {
-    name: '數據與 SEO',
-    desc: '用 GA4 看使用者行為，用 Search Console 處理搜尋排名與多語系頁面。',
-    tags: ['GA4', 'Search Console', 'SEO'],
-  },
-  {
-    name: '懂技術',
-    desc: '會寫 HTML、CSS，會自己部署網站，能直接和工程師討論做法。',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Git'],
-  },
-  {
-    name: '團隊協作',
-    desc: '用 GitHub Issue 追蹤需求，熟悉 Scrum 流程。',
-    tags: ['Scrum', 'JIRA', 'GitHub'],
   },
 ];
 
@@ -222,27 +223,36 @@ export const about: AboutSection[] = [
   {
     heading: '關於我',
     body: [
-      '我是張品妏（Wen），有 6 年經驗的 UI/UX 設計師與產品規劃。做過電商、B2B SaaS、AI、金融科技和工業設備等產業的產品，從整理需求、設計介面，到用 AI 把網站做上線，都可以一起完成。',
+      '我是張品妏（Wen），UX 出身的產品經理，有 6 年軟體產品經驗。做過 B2B SaaS、電商、AI、金融科技和工業設備等產業的產品，擅長從客戶問題判斷優先順序、撰寫產品規格，並與工程、行銷、業務團隊合作上線。',
     ],
   },
   {
     heading: '做過的產品',
     body: [
-      '在 BigGo 負責 Shopify App BIRSE，取得 Shopify 官方認證，累積 500+ 家電商客戶。也設計過導入 LG、萬家福等企業的價格監控系統，並用 2 個月完成研發期一年的倉儲系統改版。',
+      '在 BigGo 主要負責 Shopify App BIRSE，主動發起並取得 Shopify 官方認證，累積 500+ 家電商客戶。自己的產品 Woohop 則是從 0 到 1 獨立規劃、開發與經營，累計 25k+ 位使用者（截至 2026/12）。也設計過導入 LG、萬家福等企業的價格監控系統，並用 2 個月完成研發期一年的倉儲系統改版。',
     ],
   },
   {
-    heading: '合作時你可以期待',
+    heading: '我的工作方式',
     points: [
-      { title: '先搞懂需求，再動手設計', text: '先釐清目標使用者和要解決的問題，不做好看卻用不到的畫面。' },
-      { title: '交付的設計，工程師拿到就能做', text: '流程、規格和元件都整理清楚，減少來回溝通。我也懂前端，能直接和你的工程師討論做法。' },
-      { title: '用 AI 加快速度', text: '用 Claude Code 從規格到上線，最快 4 個晚上做出第一個產品，適合想快速驗證想法的專案。' },
-      { title: '遠端合作很順', text: '有近兩年全遠端工作的經驗，用 Figma、GitHub 協作，定期同步進度，依回饋調整。' },
+      { title: '先找出真正的問題', text: '先釐清目標使用者和要解決的問題，再和團隊決定做什麼、先不做什麼。' },
+      { title: '規格寫到工程師能直接開發', text: '流程、規則和元件都整理清楚，減少來回溝通。我也懂前端，能直接和工程師討論做法。' },
+      { title: '投入開發前，先用原型驗證', text: '用 Figma 和 Claude Code 快速做出原型，先確認方向再請團隊投入資源。' },
+      { title: '上線後看數據調整', text: '用 GA4 和 Search Console 追蹤成效，選對指標，再決定下一步。' },
+      { title: '遠端也能順暢協作', text: '有近兩年全遠端工作的經驗，用 Figma、GitHub 協作，定期同步進度。' },
     ],
   },
 ];
 
-// For freelance clients (home page "合作" section).
+// Home page: how I build products.
+export const method = [
+  { step: '找問題', desc: '從客戶回饋、競品和數據找出真正的問題' },
+  { step: '排優先', desc: '決定先服務誰、先做什麼' },
+  { step: '寫規格', desc: '把需求變成工程師能開發的流程與規格' },
+  { step: '看結果', desc: '上線後用數據決定下一步' },
+];
+
+// For freelance clients: the /services/ page (kept online, not linked from the menus).
 export const services = [
   {
     name: 'UI/UX 介面設計',

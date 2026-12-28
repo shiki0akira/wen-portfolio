@@ -10,7 +10,13 @@ cover: /images/wms/rwd-mockup.webp
 coverAlt: WMS 倉儲系統的電腦版與手機版畫面
 tags: [B2B, 設計系統, RWD, 資訊架構]
 order: 5
-featured: 5
+featured: 3
+industrial: true
+brief:
+  problem: "功能越加越多，畫面太亂；現場人員在倉庫走動，卻只能回到電腦前操作。"
+  role: "UI/UX 設計師，獨立負責改版。"
+  decision: "選單改依工作類型分組；表格在手機上改成卡片；從零建立元件庫。"
+  result: "只用 2 個月，完成原本開發一年的系統介面改版，並留下可持續使用的設計規範。"
 ---
 
 ## 專案簡介

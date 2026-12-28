@@ -9,4 +9,5 @@ cover: /images/freelance/amr-dashboard.webp
 coverAlt: AMR 控制儀表板，左側是機器人資訊與手動控制，右側是可縮放的場地地圖
 tags: [工業介面, 產學合作, 儀表板, 地圖操作]
 order: 11
+industrial: true
 ---

@@ -9,4 +9,5 @@ cover: /images/freelance/sanshing-amr.webp
 coverAlt: 自走車站點面板，顯示路線站點、下一站與電量
 tags: [工業介面, 多語系, 車載面板]
 order: 10
+industrial: true
 ---

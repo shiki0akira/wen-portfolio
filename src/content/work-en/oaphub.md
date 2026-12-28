@@ -7,6 +7,11 @@ coverAlt: OAPhub home page, titled Open Agent Platform
 tags: [AI, MCP, Zero to one, Information architecture]
 links:
   - { label: OAPhub website, href: "https://oaphub.ai/" }
+brief:
+  problem: "There are too many AI tools changing too fast, and existing platforms are too cluttered to find the right one."
+  role: "UX Designer: competitor research, information architecture and feature planning."
+  decision: "Show price, billing and use on every card; plan one subscription that covers every tool."
+  result: "Built from scratch, bringing 400+ AI models and tools together; later moved to internal use."
 ---
 
 ## Overview

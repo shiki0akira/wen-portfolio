@@ -9,8 +9,10 @@ interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = ui[lang];
 const all = await getWork(lang);
+// Extra filter across categories: works marked `industrial: true`.
+const INDUSTRIAL = '工業與企業系統';
 ---
-<Base lang={lang} title={t.workTitle} description="Selected work by Wen: SaaS products, AI tools, freelance projects and design competitions.">
+<Base lang={lang} title={t.workTitle} description={t.workDescription}>
   <main class="wrap page">
     <div class="eyebrow">Work</div>
     <h1>{t.workTitle}</h1>
@@ -19,6 +21,7 @@ const all = await getWork(lang);
       {categories.map(c => (
         <button type="button" data-filter={c} aria-pressed="false">{categoryLabel(lang, c)} <b>{all.filter(w => w.data.category === c).length}</b></button>
       ))}
+      <button type="button" data-filter={INDUSTRIAL} data-cross aria-pressed="false">{t.industrial} <b>{all.filter(w => w.data.industrial).length}</b></button>
     </div>
 
     {categories.map(c => (
@@ -55,7 +58,12 @@ const all = await getWork(lang);
   const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
   function apply(c: string) {
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === c)));
-    groups.forEach(g => { g.hidden = !!c && g.dataset.group !== c; });
+    const cross = buttons.some(b => b.dataset.filter === c && 'cross' in b.dataset);
+    groups.forEach(g => {
+      const cards = [...g.querySelectorAll<HTMLElement>('.work')];
+      cards.forEach(el => { el.hidden = cross && !('industrial' in el.dataset); });
+      g.hidden = cross ? cards.every(el => el.hidden) : !!c && g.dataset.group !== c;
+    });
     // Cards revealed by scrolling should show immediately when filtered in.
     groups.forEach(g => g.querySelectorAll('.reveal').forEach(el => !g.hidden && el.classList.add('in')));
     const url = new URL(location.href);

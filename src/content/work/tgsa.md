@@ -9,4 +9,5 @@ cover: /images/freelance/tgsa.webp
 coverAlt: 碳盤查系統的客戶資料庫頁面
 tags: [後台系統, ESG, 資料表格]
 order: 15
+industrial: true
 ---

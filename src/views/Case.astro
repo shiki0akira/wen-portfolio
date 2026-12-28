@@ -12,6 +12,8 @@ const L = (p: string) => localize(lang, p);
 const d = entry.data;
 const { name, subtitle } = splitTitle(d.title);
 const { Content } = await render(entry.body);
+const b = d.brief;
+const brief = b && [[t.briefProblem, b.problem], [t.briefRole, b.role], [t.briefDecision, b.decision], [t.briefResult, b.result]].filter(([, v]) => v);
 ---
 <Base lang={lang} title={d.title} description={d.summary} image={d.cover}>
   <main class="wrap case">
@@ -21,10 +23,15 @@ const { Content } = await render(entry.body);
       <p class="kicker">{d.company ? `${d.company}${lang === 'zh' ? '・' : ' · '}` : ''}{d.type}</p>
       <h1>{name}</h1>
       {subtitle && <p class="subtitle">{subtitle}</p>}
-      <p class="summary">{d.summary}</p>
+      {brief ? (
+        <section class="brief glass" aria-labelledby="brief">
+          <h2 id="brief">{t.brief}</h2>
+          <dl>{brief.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </section>
+      ) : <p class="summary">{d.summary}</p>}
       <dl class="meta">
         <div><dt>{t.period}</dt><dd>{d.period}</dd></div>
-        <div><dt>{t.role}</dt><dd>{d.role}</dd></div>
+        {!brief && <div><dt>{t.role}</dt><dd>{d.role}</dd></div>}
         <div><dt>{t.category}</dt><dd>{categoryLabel(lang, d.category)}</dd></div>
       </dl>
       {d.metrics.length > 0 && (
@@ -62,6 +69,13 @@ const { Content } = await render(entry.body);
   h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.25; margin-bottom: 6px; }
   .subtitle { font-size: clamp(18px, 2.4vw, 24px); font-weight: 500; opacity: .82; margin-bottom: 18px; }
   .summary { font-size: clamp(17px, 2vw, 20px); color: var(--muted); line-height: 1.7; }
+  .brief { background: var(--glass-read); padding: clamp(20px, 4vw, 32px); }
+  .brief h2 { font-size: 15px; letter-spacing: .08em; margin-bottom: 14px; }
+  .brief dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .brief dl > div:last-child { padding-bottom: 0; }
+  .brief dt { font-size: 14px; line-height: 1.9; color: var(--muted); }
+  .brief dd { font-size: 16px; line-height: 1.7; }
+  @media (max-width: 640px) { .brief dl > div { grid-template-columns: 1fr; } }
   .meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 40px; margin-top: 28px; }
   .meta dt { font-size: 12px; letter-spacing: .15em; color: var(--faint); }
   .meta dd { font-size: 15px; }

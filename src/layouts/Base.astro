@@ -16,7 +16,7 @@ interface Props {
 const {
   lang = 'zh',
   title,
-  description = "UI/UX Designer & Product Planner. I turn fuzzy ideas into clear specs and shipped products, from UX design to AI-assisted builds.",
+  description = ui[lang].description,
   field = 'ambient',
   image = '/og.png',
 } = Astro.props;
@@ -24,10 +24,10 @@ const t = ui[lang];
 const { profile } = data[lang];
 const L = (p: string) => localize(lang, p);
 
-// Share titles use the brand name only (no full name): "WEN．UI/UX Designer & Product Planner".
+// Share titles use the brand name only (no full name): "WEN．Product Manager｜產品經理".
 const brand = `WEN．${profile.title}`;
-// Inner pages: "Page name｜WEN · UI/UX & Product".
-const fullTitle = title ? `${title}｜WEN · UI/UX & Product` : brand;
+// Inner pages: "Page name｜WEN · Product Manager".
+const fullTitle = title ? `${title}｜WEN · Product Manager` : brand;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Current path without the live site's base ("/wen-portfolio") or the "/en" prefix,
@@ -39,7 +39,6 @@ const siteUrl = (p: string) => new URL(import.meta.env.BASE_URL.replace(/\/$/, '
 
 const nav = [
   { href: '/work/', label: t.nav.work },
-  { href: '/services/', label: t.nav.services },
   { href: '/experience/', label: t.nav.experience },
   { href: '/about/', label: t.nav.about },
 ];
@@ -73,7 +72,7 @@ const nav = [
     <ParticleField mode={field} />
 
     <nav class="nav glass" aria-label={t.mainNav}>
-      <a class="brand" href={L('/')} aria-label={t.home}><Logo /><span>WEN</span><small class="role">UI/UX &amp; Product</small></a>
+      <a class="brand" href={L('/')} aria-label={t.home}><Logo /><span>WEN</span><small class="role">Product Manager</small></a>
       <ul>
         {nav.map(n => <li><a href={L(n.href)} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</a></li>)}
         <li><a class="lang-btn" href={alternates[other]} hreflang={other === 'en' ? 'en' : 'zh-Hant'} aria-label={t.switchLabel}>{t.switchTo}</a></li>
@@ -96,13 +95,11 @@ const nav = [
           <a class="brand" href={L('/')} aria-label={t.home}><Logo /><span>WEN</span></a>
           <p class="foot-name">{lang === 'zh' ? `${profile.nameZh}・${profile.nameEn}` : profile.nameEn}</p>
           <p class="foot-title">{profile.title}</p>
-          <p class="foot-motto">{profile.motto}</p>
         </div>
         <nav class="foot-nav" aria-label={t.footPages}>
           <h3>{t.footPages}</h3>
           <ul>
             <li><a href={L('/work/')}>{t.footLinks.work}</a></li>
-            <li><a href={L('/services/')}>{t.footLinks.services}</a></li>
             <li><a href={L('/experience/')}>{t.footLinks.experience}</a></li>
             <li><a href={L('/about/')}>{t.footLinks.about}</a></li>
           </ul>
@@ -161,7 +158,6 @@ const nav = [
       .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
       .foot-name { margin-top: 16px; font-weight: 600; }
       .foot-title { font-size: 14px; color: var(--muted); }
-      .foot-motto { margin-top: 12px; font-size: 14px; font-style: italic; color: var(--faint); }
       .site-footer h3 { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); font-weight: 600; margin-bottom: 14px; }
       .foot-nav ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
       .foot-nav a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color .2s; }
@@ -196,8 +192,7 @@ const nav = [
 
       // Reveal on scroll + count-up numbers
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Numbers are real in the HTML (for no-JS readers and previews); with JS they count up from 0 when scrolled into view.
-      if (!reduce) document.querySelectorAll<HTMLElement>('[data-count]').forEach(el => { el.textContent = '0' + (el.dataset.suffix || ''); });
+      // Numbers are real in the HTML and stay that way until their block scrolls into view; only then do they count up.
       const io = new IntersectionObserver(entries => {
         for (const en of entries) {
           if (!en.isIntersecting) continue;
@@ -208,8 +203,7 @@ const nav = [
             const t0 = performance.now();
             const tick = (now: number) => {
               const k = Math.min(1, (now - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
-              // Thousands (suffix 'k+') count up in tenths: 0.3k+ ... 1k+.
-              el.textContent = (suf.startsWith('k') ? (end * e).toFixed(1).replace(/\.0$/, '') : Math.round(end * e)) + suf;
+              el.textContent = Math.round(end * e) + suf;
               if (k < 1) requestAnimationFrame(tick);
             };
             requestAnimationFrame(tick);

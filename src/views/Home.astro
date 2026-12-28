@@ -7,20 +7,27 @@ import { data, ui, localize, type Lang } from '../data/i18n';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = ui[lang];
-const { profile, services, experience } = data[lang];
+const { profile, method, experience } = data[lang];
 const L = (p: string) => localize(lang, p);
+// Chinese has no spaces, so keep each clause together and only break lines after punctuation.
+const clauses = (s: string) => (lang === 'zh' ? s.split(/(?<=[，。])/) : [s]);
 const all = await getWork(lang);
 const featured = all.filter(w => w.data.featured).sort((a, b) => a.data.featured! - b.data.featured!);
 ---
 <Base lang={lang} field="hero">
   <div class="hero-art" id="heroArt" aria-hidden="true"><img src="/images/home/painting.webp" alt="" /></div>
   <header class="hero" id="top">
-    <h1 class="sr-only">{lang === 'zh' ? `${profile.nameZh} ` : ''}{profile.nameEn} — {profile.title}</h1>
-    <div class="hero-stage">
-      <div class="hero-name" id="heroName">{lang === 'zh' ? `${profile.nameZh} ` : ''}{profile.nameEn.toUpperCase()}<span class="sep">｜</span>{t.heroPortfolio}</div>
-      <p class="hero-motto" id="heroMotto">{profile.motto}</p>
-      <p class="hero-sub" id="heroSub">{profile.tagline}</p>
-      <div class="hero-hint" id="heroHint">Scroll<span class="arrow"></span></div>
+    <!-- The particle WEN is drawn inside this box (see ParticleField). -->
+    <div class="hero-mark" id="heroMark" aria-hidden="true"></div>
+    <div class="hero-text">
+      <p class="hero-name">{lang === 'zh' && <b>{profile.nameZh}</b>}<span>{profile.nameEn}</span></p>
+      <p class="hero-role">{t.heroRole}{lang === 'zh' && <span>Product Manager</span>}</p>
+      <h1>{clauses(profile.tagline).map(c => <span class="clause">{c}</span>)}</h1>
+      <p class="hero-sub">{clauses(profile.subline).map(c => <span class="clause">{c}</span>)}</p>
+      <div class="hero-cta">
+        <a class="btn primary" href={L('/work/birse/')}>{t.heroBirse} <span aria-hidden="true">→</span></a>
+        <a class="btn" href={L('/work/web100/')}>{t.heroWoohop} <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </header>
 
@@ -28,15 +35,11 @@ const featured = all.filter(w => w.data.featured).sort((a, b) => a.data.featured
     <section class="block">
       <div class="intro glass reveal">
         <p class="lead">{t.intro}</p>
-        <div class="status">
-          <span class="chip dot">{profile.status}</span>
-          <span class="chip">{profile.location}</span>
-        </div>
         <div class="proofs">
           {profile.proofs.map(p => (
             <a class="proof" href={L(p.href)}>
               <h3>{p.ability}</h3>
-              <p class="num"><b data-count={p.value === 'works' ? all.length : p.value} data-suffix={p.suffix}>{p.value === 'works' ? all.length : p.value}{p.suffix}</b>{p.unit && <span class="unit">{p.unit}</span>}</p>
+              <p class="num"><b data-count={p.value} data-suffix={p.suffix}>{p.value}{p.suffix}</b>{p.unit && <span class="unit">{p.unit}</span>}</p>
               <p class="desc">{p.desc}</p>
               <span class="go">{p.cta} <span aria-hidden="true">→</span></span>
             </a>
@@ -56,12 +59,11 @@ const featured = all.filter(w => w.data.featured).sort((a, b) => a.data.featured
     </section>
 
     <section class="block split">
-      <a class="teaser glass reveal" href={L('/services/')}>
-        <div class="eyebrow">Work with me</div>
-        <h2>{t.servicesTitle}</h2>
-        <ul class="mini">{services.map(s => <li>{s.name}</li>)}</ul>
-        <span class="go">{t.servicesMore} <span aria-hidden="true">→</span></span>
-      </a>
+      <div class="teaser glass reveal">
+        <div class="eyebrow">How I work</div>
+        <h2>{t.methodTitle}</h2>
+        <ol class="method">{method.map(m => <li><b>{m.step}</b><p>{m.desc}</p></li>)}</ol>
+      </div>
       <a class="teaser glass reveal" href={L('/experience/')}>
         <div class="eyebrow">Experience</div>
         <h2>{t.experienceTitle}</h2>
@@ -80,12 +82,9 @@ const featured = all.filter(w => w.data.featured).sort((a, b) => a.data.featured
   const art = document.getElementById('heroArt');
   const hero = document.querySelector<HTMLElement>('.hero');
   const clamp = (v: number) => Math.max(0, Math.min(1, v));
-  // Dims to a faint 40% while WEN scatters and re-forms into the title, then fades out with the hero.
+  // Fades out as the first screen scrolls away.
   const fade = () => {
-    if (!art || !hero) return;
-    const H = innerHeight, release = (hero.offsetHeight - H) * 0.82;
-    const dim = 1 - 0.6 * clamp(scrollY / (H * 0.9));
-    art.style.opacity = String(dim * (1 - clamp((scrollY - release) / (H * 0.8))));
+    if (art && hero) art.style.opacity = String(1 - clamp(scrollY / (hero.offsetHeight * 0.8)));
   };
   addEventListener('scroll', fade, { passive: true });
   fade();
@@ -96,21 +95,21 @@ const featured = all.filter(w => w.data.featured).sort((a, b) => a.data.featured
   .hero-art { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
   .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.12); filter: blur(2px); }
   .hero-art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--bg) 70%, transparent), color-mix(in srgb, var(--bg) 94%, transparent)); }
-  .hero { position: relative; height: 320vh; z-index: 1; }
-  .hero-stage { position: sticky; top: 0; height: 100vh; }
-  .hero-name { position: absolute; top: 108px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); text-align: center; font-size: 13px; letter-spacing: .25em; line-height: 1.9; color: var(--muted); }
-  .hero-name .sep { margin: 0 .6em; opacity: .5; }
-  @media (max-width: 640px) { .hero-name { font-size: 12px; letter-spacing: .15em; } .hero-name .sep { display: block; height: 0; overflow: hidden; } }
-  .hero-motto, .hero-sub { position: absolute; left: 50%; transform: translateX(-50%); width: min(640px, calc(100% - 32px)); text-align: center; }
-  .hero-motto { font-style: italic; font-weight: 300; font-size: clamp(15px, 1.8vw, 19px); color: var(--muted); letter-spacing: .02em; }
-  .hero-sub { font-size: clamp(16px, 2.2vw, 22px); font-weight: 500; opacity: 0; }
-  .hero-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); font-size: 13px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; text-align: center; }
-  .hero-hint .arrow { display: block; margin: 8px auto 0; width: 1px; height: 36px; background: linear-gradient(var(--muted), transparent); animation: drop 1.8s ease-in-out infinite; }
-  @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  .hero { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 84px 16px 40px; text-align: center; }
+  .hero-mark { flex: 1 1 0; width: 100%; min-height: 90px; max-height: 340px; }
+  .hero-text { flex: none; width: min(860px, 100%); margin: 0 auto auto; padding-top: 12px; }
+  .hero-name { font-size: 15px; letter-spacing: .12em; color: var(--muted); }
+  .hero-name b { font-weight: 600; color: var(--fg); margin-right: .7em; }
+  .hero-role { margin-top: 4px; font-size: clamp(18px, 2.2vw, 22px); font-weight: 600; }
+  .hero-role span { margin-left: .6em; font-weight: 400; color: var(--muted); }
+  .hero h1 { margin-top: 16px; font-size: clamp(27px, 4.4vw, 46px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+  .hero-sub { margin-top: 14px; font-size: clamp(15px, 1.7vw, 18px); color: var(--muted); text-wrap: balance; }
+  .clause { display: inline-block; }
+  .hero-cta { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .hero-cta .btn { padding: 11px 22px; font-size: 15px; }
 
   .intro { padding: clamp(28px, 5vw, 56px); }
   .lead { font-size: clamp(20px, 2.8vw, 28px); line-height: 1.55; font-weight: 500; max-width: 24em; }
-  .status { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
   .proofs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
   .proof { display: flex; flex-direction: column; padding: 20px 4px 4px; border-top: 1px solid var(--line); text-decoration: none; transition: border-color .3s; }
   .proof:hover { border-top-color: var(--accent); }
@@ -138,10 +137,14 @@ const featured = all.filter(w => w.data.featured).sort((a, b) => a.data.featured
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .teaser { display: flex; flex-direction: column; padding: clamp(24px, 4vw, 40px); text-decoration: none; transition: border-color .3s, transform .3s; }
-  .teaser:hover { border-color: var(--accent); transform: translateY(-3px); }
+  a.teaser:hover { border-color: var(--accent); transform: translateY(-3px); }
   .teaser h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 18px; }
-  .mini, .jobs { list-style: none; margin-bottom: 24px; }
-  .mini li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .method, .jobs { list-style: none; margin-bottom: 24px; }
+  .method { counter-reset: m; margin-bottom: 0; }
+  .method li { counter-increment: m; position: relative; padding: 16px 0 16px 44px; border-top: 1px solid var(--line); }
+  .method li::before { content: "0" counter(m); position: absolute; left: 0; top: 19px; font-family: Inter, sans-serif; font-size: 13px; letter-spacing: .1em; color: var(--accent); }
+  .method b { font-size: 17px; font-weight: 600; }
+  .method p { font-size: 15px; color: var(--muted); }
   .jobs li { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .jobs time { width: 44px; flex: none; color: var(--faint); font-family: Inter, sans-serif; }
   .jobs b { display: block; font-weight: 500; }
@@ -149,6 +152,4 @@ const featured = all.filter(w => w.data.featured).sort((a, b) => a.data.featured
   .go { margin-top: auto; font-size: 14px; color: var(--muted); }
   .teaser:hover .go { color: var(--accent); }
   @media (max-width: 760px) { .works, .split { grid-template-columns: 1fr; } }
-
-  @media (prefers-reduced-motion: reduce) { .hero-hint .arrow { animation: none; } }
 </style>

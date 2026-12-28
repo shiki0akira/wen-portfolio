@@ -6,6 +6,11 @@ role: UI/UX Designer (solo)
 type: B2B · Warehouse management system
 coverAlt: The WMS on desktop and mobile
 tags: [B2B, Design system, Responsive, Information architecture]
+brief:
+  problem: "Features kept piling up and screens got cluttered. Warehouse staff were always on the move, but could only work from a desktop."
+  role: "UI/UX Designer, solely responsible for the redesign."
+  decision: "Group navigation by task; turn tables into cards on mobile; build a component library from scratch."
+  result: "Redesigned a system that took a year to build in just 2 months, leaving a design system the team can keep using."
 ---
 
 ## Overview

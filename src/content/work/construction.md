@@ -9,4 +9,5 @@ cover: /images/freelance/construction.webp
 coverAlt: 營造工地監控面板，顯示人員進出、空氣品質、噪音與熱危害指數
 tags: [儀表板, 資訊架構, 元件規範]
 order: 9.5
+industrial: true
 ---

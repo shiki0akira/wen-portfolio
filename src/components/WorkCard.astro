@@ -15,9 +15,17 @@ const detail = hasDetailPage(d.category);
 const href = detail ? localize(lang, `/work/${entry.id}/`) : d.links[0]?.href;
 const external = !detail && !!href;
 const Tag = href ? 'a' : 'div';
+// Large (home page) cards tell the story as problem / decision / result. Without a confirmed decision, show the role.
+const b = size === 'large' ? d.brief : undefined;
+const story = b && [
+  [t.briefProblem, b.problem],
+  b.decision ? [t.briefDecision, b.decision] : [t.briefRole, b.role],
+  [t.briefResult, b.result],
+];
 ---
 <Tag
   class:list={['work', 'glass', 'reveal', size, { static: !href }]}
+  data-industrial={d.industrial ? '' : undefined}
   href={href}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener' : undefined}
@@ -31,8 +39,10 @@ const Tag = href ? 'a' : 'div';
     {years && <p class="meta">{years}</p>}
     <h3>{name}</h3>
     {subtitle && <p class="subtitle">{subtitle}</p>}
-    <p class="summary">{d.summary}</p>
-    {size === 'large' && <div class="tags">{d.tags.slice(0, 3).map(t => <span class="tag">{t}</span>)}</div>}
+    {story
+      ? <dl class="story">{story.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      : <p class="summary">{d.summary}</p>}
+    {size === 'large' && !story && <div class="tags">{d.tags.slice(0, 3).map(t => <span class="tag">{t}</span>)}</div>}
     {href && <span class="more">{external ? t.visitSite : t.readCase} <span aria-hidden="true">{external ? '↗' : '→'}</span></span>}
   </div>
 </Tag>
@@ -61,7 +71,12 @@ const Tag = href ? 'a' : 'div';
   h3 { font-size: 19px; line-height: 1.45; }
   .subtitle { font-size: 14.5px; font-weight: 500; opacity: .82; margin: -4px 0 4px; }
   .summary { font-size: 14.5px; color: var(--muted); }
+  .story { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .story dt { font-size: 12px; letter-spacing: .08em; color: var(--faint); }
+  .story dd { font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+  .story div:last-child dd { color: var(--fg); }
   .tags { margin-top: 6px; }
+  .work[hidden] { display: none; }
   .more { margin-top: auto; padding-top: 10px; font-size: 13px; color: var(--muted); transition: color .2s; }
   .work:hover .more { color: var(--accent); }
   .small h3 { font-size: 17px; }

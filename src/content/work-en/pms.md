@@ -7,6 +7,10 @@ coverAlt: BigGo PMS dashboard home
 tags: [B2B SaaS, Data visualisation, Enterprise]
 links:
   - { label: BigGo PMS website, href: "https://pms.biggo.com/" }
+brief:
+  problem: "Prices change daily and companies carry thousands of products, too many to compare by hand, so problems surface too late."
+  role: "UX Designer, responsible for flows, specs and data visualisation."
+  result: "Adopted by LG, Carrefour Taiwan, Chunghwa Post, Quaker, MedFirst and other enterprise clients."
 ---
 
 ## Overview

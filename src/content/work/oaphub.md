@@ -10,10 +10,15 @@ cover: /images/oaphub/oaphub-home.webp
 coverAlt: OAPhub 首頁，標題為 Open Agent Platform
 tags: [AI, MCP, 0 到 1, 資訊架構]
 order: 3
-featured: 3
+featured: 5
 metrics: []
 links:
   - { label: OAPhub 官網, href: "https://oaphub.ai/" }
+brief:
+  problem: "AI 工具太多、更新太快，現有平台資訊又亂，找不到想要的工具。"
+  role: "UX 設計師，負責競品研究、平台架構與功能規劃。"
+  decision: "每張卡片直接寫出價格、計價方式和用途；規劃一個訂閱用到全部工具。"
+  result: "從零完成整合 400+ 個 AI 模型與工具的平台，後轉為公司內部使用。"
 ---
 
 ## 專案簡介

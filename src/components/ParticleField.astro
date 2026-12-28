@@ -1,8 +1,9 @@
 ---
 // Full-screen particle canvas.
-// mode="hero": particles spell WEN, then re-form into the job title as the .hero section scrolls,
-//              then dissolve into a quiet dot-and-line background.
+// mode="hero": particles spell WEN inside #heroMark (first screen of the home page),
+//              then dissolve into a quiet dot-and-line background as the page scrolls.
 // mode="ambient": only the quiet background (used on inner pages).
+// With prefers-reduced-motion nothing drifts, scatters or follows the pointer.
 interface Props { mode?: 'hero' | 'ambient'; }
 const { mode = 'ambient' } = Astro.props;
 ---
@@ -19,15 +20,11 @@ const { mode = 'ambient' } = Astro.props;
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.querySelector<HTMLElement>('.hero');
-  const heroSub = document.getElementById('heroSub');
-  const heroHint = document.getElementById('heroHint');
-  const heroName = document.getElementById('heroName');
-  const heroMotto = document.getElementById('heroMotto');
+  const mark = document.getElementById('heroMark');
 
   type Pt = [number, number];
   type Particle = {
-    x: number; y: number; ax: number; ay: number; bx: number; by: number;
-    sx: number; sy: number; ox: number; oy: number; depth: number; ph: number;
+    x: number; y: number; ax: number; ay: number; ox: number; oy: number; depth: number; ph: number;
     tone: 'fg' | 'blue' | 'pink'; node: boolean; size: number;
   };
 
@@ -42,15 +39,14 @@ const { mode = 'ambient' } = Astro.props;
     colors = { fg: cs.getPropertyValue('--particle').trim(), blue: cs.getPropertyValue('--dot-blue').trim(), pink: cs.getPropertyValue('--dot-pink').trim() };
   }
 
-  // Sample filled pixels of the text; widen the gap if it would make too many particles.
-  function sample(lines: string[], size: number, gap: number, lh: number, max: number) {
+  // Sample filled pixels of the text, centred on (cx, cy); widen the gap if it would make too many particles.
+  function sample(text: string, size: number, gap: number, cx: number, cy: number, max: number) {
     const off = document.createElement('canvas');
     off.width = W; off.height = H;
     const o = off.getContext('2d', { willReadFrequently: true })!;
     o.textAlign = 'center'; o.textBaseline = 'middle';
     o.font = `800 ${size}px Inter, "Noto Sans TC", sans-serif`;
-    const total = lines.length * lh;
-    lines.forEach((t, i) => o.fillText(t, W / 2, H / 2 - total / 2 + lh * (i + 0.5)));
+    o.fillText(text, cx, cy);
     const d = o.getImageData(0, 0, W, H).data;
     let pts: Pt[] = [];
     for (let tries = 0; tries < 4; tries++) {
@@ -63,7 +59,7 @@ const { mode = 'ambient' } = Astro.props;
       gap *= 1.15;
     }
     for (let i = pts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
-    return { pts, height: total, gap };
+    return { pts, gap };
   }
 
   function build() {
@@ -74,32 +70,25 @@ const { mode = 'ambient' } = Astro.props;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const mobile = W < 640;
     const nodeCount = Math.round(W * H / 24000);
-    let A: Pt[] = [], B: Pt[] = [];
+    let A: Pt[] = [];
 
-    if (heroMode) {
-      const aSize = Math.min(W * 0.34, H * 0.42, 380);
-      const a = sample(['WEN'], aSize, mobile ? 3.5 : 4.5, aSize, mobile ? 2600 : 6000);
-      const bLines = mobile ? ['UI/UX', 'Designer &', 'Product Planner'] : ['UI/UX Designer', '& Product Planner'];
-      const bSize = mobile ? Math.min(W * 0.095, 52) : Math.min(W * 0.075, 96);
-      const b = sample(bLines, bSize, mobile ? 2.2 : 3.2, bSize * 1.12, mobile ? 3400 : 6000);
-      A = a.pts; B = b.pts;
+    if (heroMode && mark) {
+      // Page position of the box, whatever the current scroll.
+      const r = mark.getBoundingClientRect(), top = r.top + scrollY;
+      const size = Math.min(W * 0.3, r.height * 0.95, 300);
+      const a = sample('WEN', size, Math.max(2.4, Math.min(4.5, size / 60)), W / 2, top + r.height / 2, mobile ? 2600 : 6000);
+      A = a.pts;
       link = a.gap * 1.6;
-      if (heroSub) heroSub.style.top = `${H / 2 + b.height / 2 + 28}px`;
-      if (heroMotto) heroMotto.style.top = `${H / 2 + aSize * 0.42 + 36}px`;
     }
 
-    const N = heroMode ? Math.max(A.length, B.length) : Math.round(W * H / 1400);
-    const R = Math.min(W, H) * 0.35;
+    const N = heroMode ? A.length : Math.round(W * H / 1400);
     P = [];
     for (let i = 0; i < N; i++) {
       const a = A.length ? A[i % A.length] : [Math.random() * W, Math.random() * H];
-      const b = B.length ? B[i % B.length] : a;
-      const ang = Math.random() * Math.PI * 2, rr = R * (0.3 + Math.random() * 0.7);
       const r = Math.random();
       P.push({
         x: heroMode ? Math.random() * W : a[0], y: heroMode ? Math.random() * H : a[1],
-        ax: a[0], ay: a[1], bx: b[0], by: b[1],
-        sx: Math.cos(ang) * rr, sy: Math.sin(ang) * rr,
+        ax: a[0], ay: a[1],
         ox: Math.random() * W, oy: Math.random() * H, depth: 0.2 + Math.random() * 0.8,
         ph: Math.random() * Math.PI * 2,
         tone: r < 0.1 ? 'blue' : r < 0.18 ? 'pink' : 'fg',
@@ -109,13 +98,10 @@ const { mode = 'ambient' } = Astro.props;
     }
   }
 
-  function state() {
-    if (!heroMode || !hero) return { p: 1, morph: 1, release: 1 };
-    const range = hero.offsetHeight - H;
-    const p = clamp(scrollY / range);
-    const morph = ease(clamp((p - 0.12) / 0.4));
-    const release = ease(clamp((scrollY - range * 0.82) / (H * 0.9)));
-    return { p, morph, release };
+  // 0 = particles form WEN, 1 = quiet background.
+  function getRelease() {
+    if (!heroMode || !hero) return 1;
+    return reduce ? 0 : ease(clamp(scrollY / (hero.offsetHeight * 0.8)));
   }
 
   const grid = new Map<string, Particle[]>();
@@ -123,17 +109,10 @@ const { mode = 'ambient' } = Astro.props;
 
   function frame(t: number) {
     if (!P.length) { requestAnimationFrame(frame); return; }
-    const { p, morph, release } = state();
-    if (heroMode) {
-      if (heroHint) heroHint.style.opacity = String(1 - clamp(p / 0.08));
-      if (heroName) heroName.style.opacity = String(1 - clamp((p - 0.05) / 0.12));
-      if (heroMotto) heroMotto.style.opacity = String(1 - clamp(p / 0.1));
-      if (heroSub) heroSub.style.opacity = String(clamp((morph - 0.85) / 0.15) * (1 - clamp(release * 2.2)));
-    }
+    const release = getRelease();
 
     ctx.clearRect(0, 0, W, H);
     const k = reduce ? 1 : 0.085;
-    const scatter = Math.sin(Math.PI * morph);
     const textLink = link * (1 - release);
     const netLink = 170 * release;
     const cell = Math.max(textLink, netLink, 1);
@@ -142,12 +121,13 @@ const { mode = 'ambient' } = Astro.props;
     for (let i = 0; i < P.length; i++) {
       const q = P[i];
       const wob = reduce ? 0 : Math.sin(t * 0.0012 + q.ph) * 0.6;
-      let tx = q.ax + (q.bx - q.ax) * morph + q.sx * scatter + wob;
-      let ty = q.ay + (q.by - q.ay) * morph + q.sy * scatter + wob;
+      // WEN scrolls away with the page, like the text below it.
+      let tx = q.ax + wob;
+      let ty = q.ay + wob - (heroMode ? scrollY : 0);
       if (release > 0) {
         const drift = reduce ? 0 : t * 0.006 * q.depth;
         const fx = (q.ox + drift) % W;
-        const fy = (((q.oy - scrollY * 0.18 * q.depth) % H) + H) % H;
+        const fy = (((q.oy - (reduce ? 0 : scrollY) * 0.18 * q.depth) % H) + H) % H;
         tx += (fx - tx) * release; ty += (fy - ty) * release;
       }
       // Avoid long streaks when a particle wraps around the screen edge.

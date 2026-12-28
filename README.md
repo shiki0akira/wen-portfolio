@@ -1,6 +1,6 @@
 # 張品妏 Pin Wen Zhang — Portfolio
 
-UI/UX Designer & Product Planner 的作品集網站：https://shiki0akira.github.io/wen-portfolio/
+產品經理（Product Manager）的作品集網站：https://shiki0akira.github.io/wen-portfolio/
 
 使用 [Astro](https://astro.build) 製作，推送到 `main` 後由 GitHub Actions 自動部署到 GitHub Pages。
 

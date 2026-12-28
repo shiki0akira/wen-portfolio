@@ -4,33 +4,34 @@ import { profile as zh } from './profile';
 
 export const profile = {
   ...zh,
-  tagline: 'From fuzzy ideas to shipped products.',
-  location: 'Remote-friendly',
-  status: 'Open for projects',
+  title: 'Product Manager',
+  tagline: "I start with customer problems, ship the product, and let data decide what's next.",
+  subline: '6 years in software products, with a UX background. B2B SaaS, e‑commerce, AI and industrial systems.',
+  location: 'Open to remote work',
   proofs: [
-    { ability: 'Product experience across industries', value: 6, suffix: '', unit: 'years', desc: 'E-commerce, B2B SaaS, AI, fintech and industrial equipment', href: '/experience/', cta: 'See experience' },
-    { ability: 'Projects delivered', value: 'works', suffix: '', unit: 'projects', desc: 'In-house products, side projects, freelance and competitions', href: '/work/', cta: 'See work' },
-    { ability: 'Owning product results', value: 500, suffix: '+', unit: 'clients', desc: 'E-commerce clients on BIRSE, earning US$30K+ in annual recurring revenue', href: '/work/birse/', cta: 'Read case' },
-    { ability: 'Shipping fast with AI', value: 4.4, suffix: 'k+', unit: 'users', desc: 'On Woohop, where I built every game with AI', href: '/work/web100/', cta: 'Read case' },
+    { ability: 'Owning product results', value: 500, suffix: '+', unit: 'clients', desc: 'E-commerce clients on BIRSE, with US$30K+ in annual recurring revenue', href: '/work/birse/', cta: 'Read case' },
+    { ability: 'From zero to real users', value: 25, suffix: 'k+', unit: 'users', desc: 'On Woohop in total, 10k+ active each month (as of Dec 2026)', href: '/work/web100/', cta: 'Read case' },
+    { ability: 'Shipping a redesign fast', value: 2, suffix: '', unit: 'months', desc: 'To redesign a warehouse system that took a year to build', href: '/work/wms/', cta: 'Read case' },
+    { ability: 'Software product experience', value: 6, suffix: '', unit: 'years', desc: 'B2B SaaS, e-commerce, AI and industrial systems', href: '/experience/', cta: 'See experience' },
   ],
 };
 
 export const experience: Job[] = [
   {
     period: '2026/6 — Present',
-    title: 'UI/UX Designer & Indie Product Builder',
+    title: 'Independent Product Development (Woohop)',
     company: 'Freelance',
     meta: 'Remote',
-    summary: 'Taking on UI/UX projects while running my own product, Woohop, single-handed: from product planning and design to development and social media.',
+    summary: 'Running my own product, Woohop, single-handed: from product planning and design to development and growth. Also taking on UI/UX design projects.',
     projects: [
       {
         name: 'Side project: Woohop icebreaker toolkit',
         work: 'web100',
         points: [
           'Run every part of the product alone: planning, UI/UX design, development, analytics and Threads marketing',
-          'Product planning: set a two-year growth goal with quarterly checkpoints, plan work weekly and use data at each checkpoint to decide what comes next',
+          'Product planning: set growth goals broken into quarterly checkpoints, plan work weekly and use data at each checkpoint to decide what comes next',
           'Design & development: built multiplayer room games with Claude Code that players join by scanning a QR code, in 8 languages; redesigned the game collection into a toolkit for group leaders',
-          'Data & growth: connected GA4 to generate weekly reports tracking hosts, search traffic and social referrals; 4.4k+ users since launch and 3.1k+ monthly active users',
+          'Data & growth: connected GA4 to generate weekly reports tracking hosts, search traffic and social referrals; 25k+ total users and 10k+ monthly active users (as of Dec 2026)',
           'Social media: publish 5–6 Threads posts a week through a scheduling tool I built, with UTM links to measure referrals',
           'AI workflow: split development, social and analytics across three AI assistants that report progress to Notion, while I review and decide',
         ],
@@ -154,6 +155,21 @@ export const skills = [
     tags: ['Competitor analysis', 'Specs', 'User testing'],
   },
   {
+    name: 'Data & SEO',
+    desc: 'GA4 for user behaviour, Search Console for rankings and multilingual pages.',
+    tags: ['GA4', 'Search Console', 'SEO'],
+  },
+  {
+    name: 'Collaboration',
+    desc: 'Tracking work in GitHub Issues; comfortable with Scrum.',
+    tags: ['Scrum', 'JIRA', 'GitHub'],
+  },
+  {
+    name: 'Technical know-how',
+    desc: 'I write HTML and CSS, deploy sites myself, and can talk implementation with engineers.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Git'],
+  },
+  {
     name: 'UI/UX design',
     desc: 'From wireframes and prototypes to design systems, with a focus on B2B tools, e-commerce and fintech.',
     tags: ['Figma', 'Prototype', 'Design System'],
@@ -162,21 +178,6 @@ export const skills = [
     name: 'Building with AI',
     desc: 'I work out the rules with AI, write a spec, have Claude Code build it, then test and sign off myself. I also use NotebookLM and Gemini for research.',
     tags: ['Claude Code', 'Gemini', 'NotebookLM', 'MCP'],
-  },
-  {
-    name: 'Data & SEO',
-    desc: 'GA4 for user behaviour, Search Console for rankings and multilingual pages.',
-    tags: ['GA4', 'Search Console', 'SEO'],
-  },
-  {
-    name: 'Technical know-how',
-    desc: 'I write HTML and CSS, deploy sites myself, and can talk implementation with engineers.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Git'],
-  },
-  {
-    name: 'Collaboration',
-    desc: 'Tracking work in GitHub Issues; comfortable with Scrum.',
-    tags: ['Scrum', 'JIRA', 'GitHub'],
   },
 ];
 
@@ -194,24 +195,32 @@ export const about: AboutSection[] = [
   {
     heading: 'About me',
     body: [
-      "I'm Pin Wen Zhang (Wen), a freelance UI/UX designer with 6+ years of experience in B2B and B2C SaaS. I've worked remotely with clients across many industries, helping them design and ship products that solve real business problems.",
+      "I'm Pin Wen Zhang (Wen), a product manager with a UX background and 6 years of experience in software products across B2B SaaS, e-commerce, AI, fintech and industrial equipment. I work out priorities from customer problems, write product specs, and ship with engineering, marketing and business teams.",
     ],
   },
   {
     heading: 'Products I have built',
     body: [
-      "At BigGo I led BIRSE, a Shopify app that grew to 500+ e-commerce clients and US$30K+ in annual recurring revenue, earning Shopify's official Built for Shopify badge. Recent work also includes leading 0-to-1 design for OAPhub, an AI agent platform, and UI/UX for enterprise SaaS products such as a price monitoring system adopted by LG and Carrefour Taiwan.",
+      "At BigGo I led BIRSE, a Shopify app: I initiated and secured its official Built for Shopify certification, and it grew to 500+ e-commerce clients. My own product, Woohop, I planned, built and run alone from zero, reaching 25k+ total users (as of Dec 2026). I also designed a price monitoring system adopted by LG and Carrefour Taiwan, and redesigned a warehouse system that took a year to build in just 2 months.",
     ],
   },
   {
-    heading: 'What you can expect',
+    heading: 'How I work',
     points: [
-      { title: 'Research-backed decisions', text: 'Design decisions grounded in research and clear logic, which means fewer rounds of revisions and projects that stay on schedule.' },
-      { title: 'Designs engineers can build right away', text: 'Flows, specs and components are clearly documented to cut back-and-forth. I know front-end too, so I can talk directly with your engineers.' },
-      { title: 'AI in my workflow', text: 'I bring AI tools like Claude Code into my workflow to deliver more value, faster. My first product went from spec to launch in 4 evenings.' },
-      { title: 'Independent and remote-ready', text: 'Comfortable working autonomously, with nearly two years of fully remote experience. I collaborate in Figma and GitHub and share regular updates.' },
+      { title: 'Find the real problem first', text: 'I pin down who we are building for and what needs solving, then decide with the team what to build and what to leave out.' },
+      { title: 'Specs engineers can build from', text: 'Flows, rules and components are clearly documented to cut back-and-forth. I know front-end too, so I can talk implementation directly with engineers.' },
+      { title: 'Prototype before committing', text: 'I build quick prototypes with Figma and Claude Code to check the direction before the team invests development time.' },
+      { title: 'Adjust with data after launch', text: 'I track results in GA4 and Search Console, choose the right metrics, and use them to decide what comes next.' },
+      { title: 'Comfortable working remotely', text: 'Nearly two years of fully remote experience, collaborating in Figma and GitHub with regular updates.' },
     ],
   },
+];
+
+export const method = [
+  { step: 'Find the problem', desc: 'Use customer feedback, competitors and data to find what really needs solving' },
+  { step: 'Set priorities', desc: 'Decide who to serve first and what to build first' },
+  { step: 'Write the spec', desc: 'Turn needs into flows and specs engineers can build from' },
+  { step: 'Check the results', desc: 'After launch, let data decide the next step' },
 ];
 
 export const services = [

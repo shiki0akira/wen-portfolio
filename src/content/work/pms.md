@@ -10,8 +10,13 @@ cover: /images/pms/pms-home.webp
 coverAlt: BigGo PMS 價格監控系統首頁
 tags: [B2B SaaS, 數據視覺化, 企業客戶]
 order: 2
+featured: 4
 links:
   - { label: BigGo PMS 官網, href: "https://pms.biggo.com/" }
+brief:
+  problem: "平台天天調價，企業動輒上千件商品，靠人工比價比不完，發現異常也太晚。"
+  role: "UX 設計師，負責流程、規格與數據視覺化。"
+  result: "導入 LG、萬家福、中華郵政、桂格、杏一醫療等企業客戶。"
 ---
 
 ## 專案簡介
