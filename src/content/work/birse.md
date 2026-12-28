@@ -1,6 +1,6 @@
 ---
 title: BIRSE：Shopify 圖片搜尋套件
-summary: 讓消費者用圖片找商品的 Shopify 搜尋套件。取得官方認證，累積 500+ 家電商客戶，每年營收破百萬。
+summary: 讓消費者用圖片找商品的 Shopify 搜尋套件。取得官方認證，累積 500+ 家電商客戶，年營收約百萬台幣。
 category: 正職專案
 company: BigGo
 period: 2024/6 — 2026/1
@@ -14,19 +14,19 @@ featured: 1
 metrics:
   - { value: "500+", label: 累積電商客戶 }
   - { value: "100+", label: 上線首年安裝商店 }
-  - { value: 百萬+, label: 每年營收 }
+  - { value: 約百萬台幣, label: 年營收 }
 links:
   - { label: Shopify App Store, href: "https://apps.shopify.com/birse-visual-search" }
 brief:
   problem: "商品很難用文字形容，消費者搜尋不到，通常就直接離開，商家少了訂單。"
   role: "主要負責人，後期全權負責產品：產品規則、介面、後台與客戶問題。"
   decision: "先鎖定最難用文字搜尋的服飾和家具；主動發起 Shopify 官方認證，爭取更多曝光。"
-  result: "取得 Built for Shopify 認證，累積 500+ 家電商客戶，每年營收破百萬。"
+  result: "取得 Built for Shopify 認證，累積 500+ 家電商客戶，年營收約百萬台幣。"
 ---
 
 ## 專案簡介
 
-BIRSE 是 BigGo 在 Shopify 上推出的搜尋套件，把「圖片搜尋」「關鍵字預測」和「相似商品推薦」整合在一起。商家安裝後，就能讓自己的商店擁有更聰明的搜尋，幫消費者更快找到想買的東西，提高下單轉換率。
+BIRSE 是 BigGo 在 Shopify 上推出的搜尋套件，把「圖片搜尋」「關鍵字預測」和「相似商品推薦」整合在一起。商家安裝後，就能讓自己的商店擁有更聰明的搜尋，幫消費者更快找到想買的東西，目標是提高下單轉換率。
 
 ## 要解決的問題
 
@@ -67,8 +67,8 @@ BIRSE 是 BigGo 在 Shopify 上推出的搜尋套件，把「圖片搜尋」「�
 
 - 取得 Shopify 官方 **Built for Shopify** 認證，獲得官方推薦
 - 上線第一年就有 **100+** 家商店安裝，累積 **500+** 家電商客戶
-- 每年營收破**百萬**
-- 幫商家縮短消費者找商品的路徑，提高**下單轉換率**
+- 年營收約**百萬台幣**
+- 幫商家縮短消費者找商品的路徑
 
 ## 商家怎麼說
 

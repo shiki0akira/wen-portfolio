@@ -18,7 +18,7 @@ brief:
 
 ## Overview
 
-BIRSE is BigGo's search app on Shopify. It combines image search, keyword suggestions and similar-product recommendations, so any store can offer smarter search without building it themselves. Shoppers find what they want faster, and stores convert more visits into orders.
+BIRSE is BigGo's search app on Shopify. It combines image search, keyword suggestions and similar-product recommendations, so any store can offer smarter search without building it themselves. Shoppers find what they want faster, with the goal of helping stores convert more visits into orders.
 
 ## The problem
 
@@ -60,7 +60,7 @@ I handled merchant issues in one place: anything solvable through settings I fix
 - Earned Shopify's **Built for Shopify** certification and an official recommendation
 - **100+** stores installed it in the first year; **500+** e-commerce clients in total
 - **US$30K+** in annual recurring revenue
-- Shorter path from search to product, helping merchants raise **conversion**
+- Helped merchants shorten the path from search to product
 
 ## What merchants say
 

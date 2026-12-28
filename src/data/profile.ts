@@ -21,7 +21,7 @@ export const profile = {
   ],
   // Home page: each ability backed by one piece of evidence.
   proofs: [
-    { ability: '為產品結果負責', value: 500, suffix: '+', unit: '家', desc: 'BIRSE 累積電商客戶，每年營收破百萬', href: '/work/birse/', cta: '看案例' },
+    { ability: '為產品結果負責', value: 500, suffix: '+', unit: '家', desc: 'BIRSE 累積電商客戶，年營收約百萬台幣', href: '/work/birse/', cta: '看案例' },
     { ability: '從 0 做到有人用', value: 25, suffix: 'k+', unit: '位', desc: 'Woohop 累計使用者，每月 10k+ 位活躍（截至 2026/12）', href: '/work/web100/', cta: '看案例' },
     { ability: '短時間完成改版', value: 2, suffix: '', unit: '個月', desc: '完成原本開發一年的 WMS 倉儲系統改版', href: '/work/wms/', cta: '看案例' },
     { ability: '軟體產品經驗', value: 6, suffix: '', unit: '年', desc: 'B2B SaaS、電商、AI 與工業系統', href: '/experience/', cta: '看經歷' },
@@ -87,7 +87,7 @@ export const experience: Job[] = [
           '主動提出申請 Shopify 官方認證，自己研讀規範、調整產品，最後成功取得',
           '為服飾、家具類電商設計「用圖片找商品」，讓消費者更快找到想買的東西',
           '後期全權負責這個產品，包含後台設定與客戶問題',
-          '累積 500+ 家電商客戶，每年營收破百萬',
+          '累積 500+ 家電商客戶，年營收約百萬台幣',
         ],
       },
       {
