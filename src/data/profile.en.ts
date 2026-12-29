@@ -4,36 +4,36 @@ import { profile as zh } from './profile';
 
 export const profile = {
   ...zh,
-  title: 'Product Manager',
-  tagline: "I start with customer problems, ship the product, and let data decide what's next.",
-  subline: '6 years in software products, with a UX background. B2B SaaS, e‑commerce, AI and industrial systems.',
+  title: 'AI Agent Manager｜Product Manager',
+  tagline: "I hand the work to AI agents. Direction and final decisions stay with me.",
+  subline: '6 years in software products, with a UX background. Now leading three AI agents to run my own product, Woohop.',
   location: 'Open to remote work',
   proofs: [
-    { ability: 'Owning product results', value: 500, suffix: '+', unit: 'clients', desc: 'E-commerce clients on BIRSE, with US$30K+ in annual recurring revenue', href: '/work/birse/', cta: 'Read case' },
+    { ability: 'Leading AI agents', value: 3, suffix: '', unit: 'agents', desc: 'For development, social and analytics, with 40+ work reports in two months', href: '/work/web100/', cta: 'See how' },
     { ability: 'From zero to real users', value: 25, suffix: 'k+', unit: 'users', desc: 'On Woohop in total, 10k+ active each month (as of Dec 2026)', href: '/work/web100/', cta: 'Read case' },
+    { ability: 'Owning product results', value: 500, suffix: '+', unit: 'clients', desc: 'E-commerce clients on BIRSE, with US$30K+ in annual recurring revenue', href: '/work/birse/', cta: 'Read case' },
     { ability: 'Shipping a redesign fast', value: 2, suffix: '', unit: 'months', desc: 'To redesign a warehouse system that took a year to build', href: '/work/wms/', cta: 'Read case' },
-    { ability: 'Software product experience', value: 6, suffix: '', unit: 'years', desc: 'B2B SaaS, e-commerce, AI and industrial systems', href: '/experience/', cta: 'See experience' },
   ],
 };
 
 export const experience: Job[] = [
   {
     period: '2026/6 — Present',
-    title: 'Independent Product Development (Woohop)',
+    title: 'Product Owner (Woohop, leading three AI agents)',
     company: 'Freelance',
     meta: 'Remote',
-    summary: 'Running my own product, Woohop, single-handed: from product planning and design to development and growth. Also taking on UI/UX design projects.',
+    summary: 'Running my own product, Woohop, with three AI agents: from product planning and design to development and growth. Also taking on UI/UX design projects.',
     projects: [
       {
         name: 'Side project: Woohop icebreaker toolkit',
         work: 'web100',
         points: [
-          'Run every part of the product alone: planning, UI/UX design, development, analytics and Threads marketing',
+          'Lead three AI agents, one each for development, social and analytics: we agree what needs my OK, they report back, and direction and final decisions are mine',
+          'Plan weekly work, milestones and checkpoints in Notion, with a goal and an actual result for every item; the agents report there too',
           'Product planning: set growth goals broken into quarterly checkpoints, plan work weekly and use data at each checkpoint to decide what comes next',
           'Design & development: built multiplayer room games with Claude Code that players join by scanning a QR code, in 8 languages; redesigned the game collection into a toolkit for group leaders',
           'Data & growth: connected GA4 to generate weekly reports tracking hosts, search traffic and social referrals; 25k+ total users and 10k+ monthly active users (as of Dec 2026)',
-          'Social media: publish 5–6 Threads posts a week through a scheduling tool I built, with UTM links to measure referrals',
-          'AI workflow: split development, social and analytics across three AI assistants that report progress to Notion, while I review and decide',
+          'Social media: built a scheduling tool for Threads, track referrals with UTM links and adjust posting frequency based on data',
         ],
       },
     ],
@@ -149,6 +149,16 @@ export const education = [
 
 export const skills = [
   {
+    name: 'AI agent management',
+    desc: 'I set what each agent does, what needs my OK first, and have them report back. When something goes wrong, I make the rules clearer.',
+    tags: ['Roles', 'Permissions', 'Review', 'Reporting'],
+  },
+  {
+    name: 'Building with AI',
+    desc: 'I work out the rules with AI, write a spec, have Claude Code build it, then test and sign off myself. I also use NotebookLM and Gemini for research.',
+    tags: ['Claude Code', 'MCP', 'Gemini', 'NotebookLM'],
+  },
+  {
     name: 'Product planning',
     desc: 'Interviews, competitor research, user flows and specs. I turn fuzzy ideas into documents engineers can build from.',
     tags: ['Competitor analysis', 'Specs', 'User testing'],
@@ -160,8 +170,8 @@ export const skills = [
   },
   {
     name: 'Collaboration',
-    desc: 'Tracking work in GitHub Issues; comfortable with Scrum.',
-    tags: ['Scrum', 'JIRA', 'GitHub'],
+    desc: 'Tracking requests in GitHub Issues, milestones and weekly progress in Notion; comfortable with Scrum, and have used Jira.',
+    tags: ['Notion', 'GitHub', 'Scrum', 'Jira'],
   },
   {
     name: 'Technical know-how',
@@ -172,11 +182,6 @@ export const skills = [
     name: 'UI/UX design',
     desc: 'From wireframes and prototypes to design systems, with a focus on B2B tools, e-commerce and fintech.',
     tags: ['Figma', 'Prototype', 'Design System'],
-  },
-  {
-    name: 'Building with AI',
-    desc: 'I work out the rules with AI, write a spec, have Claude Code build it, then test and sign off myself. I also use NotebookLM and Gemini for research.',
-    tags: ['Claude Code', 'Gemini', 'NotebookLM', 'MCP'],
   },
 ];
 
@@ -195,6 +200,7 @@ export const about: AboutSection[] = [
     heading: 'About me',
     body: [
       "I'm Pin Wen Zhang (Wen), a product manager with a UX background and 6 years of experience in software products across B2B SaaS, e-commerce, AI, fintech and industrial equipment. I work out priorities from customer problems, write product specs, and ship with engineering, marketing and business teams.",
+      "Now I lead three AI agents, for development, social and analytics, to run my own product, Woohop. Leading AI is a lot like building a product: be clear about what to do and what not to do, then look at the results and adjust. I want to bring that way of working into a team, as the person who manages its AI agents.",
     ],
   },
   {
@@ -206,6 +212,7 @@ export const about: AboutSection[] = [
   {
     heading: 'How I work',
     points: [
+      { title: 'Agree what AI can and cannot do', text: "Nothing ships or gets published without my OK. If there's no number, it says so instead of making one up." },
       { title: 'Find the real problem first', text: 'I pin down who we are building for and what needs solving, then decide with the team what to build and what to leave out.' },
       { title: 'Specs engineers can build from', text: 'Flows, rules and components are clearly documented to cut back-and-forth. I know front-end too, so I can talk implementation directly with engineers.' },
       { title: 'Prototype before committing', text: 'I build quick prototypes with Figma and Claude Code to check the direction before the team invests development time.' },
@@ -216,10 +223,10 @@ export const about: AboutSection[] = [
 ];
 
 export const method = [
-  { step: 'Find the problem', desc: 'Use customer feedback, competitors and data to find what really needs solving' },
-  { step: 'Set priorities', desc: 'Decide who to serve first and what to build first' },
-  { step: 'Write the spec', desc: 'Turn needs into flows and specs engineers can build from' },
-  { step: 'Check the results', desc: 'After launch, let data decide the next step' },
+  { step: 'Split the work', desc: 'Agree what each agent owns, and what it must not do' },
+  { step: 'Set the goal', desc: 'Write the goal first, and when to look at the results' },
+  { step: 'Review it myself', desc: 'Nothing ships or gets published until I have seen it' },
+  { step: 'Fix the rules', desc: 'When something goes wrong, find out why and change the rule' },
 ];
 
 export const services = [

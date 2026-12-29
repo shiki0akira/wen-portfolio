@@ -24,10 +24,10 @@ const t = ui[lang];
 const { profile } = data[lang];
 const L = (p: string) => localize(lang, p);
 
-// Share titles use the brand name only (no full name): "WEN．Product Manager｜產品經理".
+// Share titles use the brand name only (no full name): "WEN．AI Agent Manager｜產品經理".
 const brand = `WEN．${profile.title}`;
-// Inner pages: "Page name｜WEN · Product Manager".
-const fullTitle = title ? `${title}｜WEN · Product Manager` : brand;
+// Inner pages: "Page name｜WEN · AI Agent Manager".
+const fullTitle = title ? `${title}｜WEN · AI Agent Manager` : brand;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Current path without the live site's base ("/wen-portfolio") or the "/en" prefix,
@@ -72,7 +72,7 @@ const nav = [
     <ParticleField mode={field} />
 
     <nav class="nav glass" aria-label={t.mainNav}>
-      <a class="brand" href={L('/')} aria-label={t.home}><Logo /><span>WEN</span><small class="role">Product Manager</small></a>
+      <a class="brand" href={L('/')} aria-label={t.home}><Logo /><span>WEN</span><small class="role">AI Agent Manager</small></a>
       <ul>
         {nav.map(n => <li><a href={L(n.href)} aria-current={path.startsWith(n.href) ? "page" : undefined}>{n.label}</a></li>)}
         <li><a class="lang-btn" href={alternates[other]} hreflang={other === 'en' ? 'en' : 'zh-Hant'} aria-label={t.switchLabel}>{t.switchTo}</a></li>

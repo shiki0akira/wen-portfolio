@@ -5,6 +5,11 @@ role: UX Designer (home page, interactions, AI monetization flow)
 type: B2C · AI financial content platform
 coverAlt: BigGo Finance home page, with top stories, earnings calls and trending podcasts
 tags: [AI, Subscription, Information architecture, B2C]
+brief:
+  problem: "Financial news is too much, too fast, and still hard to understand. Meanwhile, every AI answer costs money."
+  role: "UX designer for the home page, content interactions, and the flow from Ask AI to paid plans."
+  decision: "AI follows the page the user is reading; usage is shown right by the input box, and the free plan has to be genuinely useful."
+  result: "A complete flow from Ask AI, scheduled alerts and usage display to the pricing page, now live."
 ---
 
 ## Overview

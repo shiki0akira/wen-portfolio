@@ -4,10 +4,10 @@
 export const profile = {
   nameZh: '張品妏',
   nameEn: 'Pin Wen Zhang',
-  title: 'Product Manager｜產品經理',
+  title: 'AI Agent Manager｜產品經理',
   // Home page first screen.
-  tagline: '從客戶問題出發，把產品做到上線，再用數據決定下一步。',
-  subline: '6 年軟體產品經驗，UX 出身。做過 B2B SaaS、電商、AI 與工業系統。',
+  tagline: '把工作交給 AI Agent，方向和最後決定由我負責。',
+  subline: '6 年軟體產品經驗，UX 出身。現在帶著三個 AI Agent，經營自己的產品 Woohop。',
   motto: '“Be transformed by the renewing of your mind.”',
   // Portrait for the About page, e.g. '/images/about/portrait.webp'. Empty = no photo.
   photo: '/images/about/portrait.webp',
@@ -21,10 +21,10 @@ export const profile = {
   ],
   // Home page: each ability backed by one piece of evidence.
   proofs: [
-    { ability: '為產品結果負責', value: 500, suffix: '+', unit: '家', desc: 'BIRSE 累積電商客戶，年營收約百萬台幣', href: '/work/birse/', cta: '看案例' },
+    { ability: '帶 AI Agent 工作', value: 3, suffix: '', unit: '個', desc: '開發、社群、數據各管一塊，兩個月累積 40 多筆工作回報', href: '/work/web100/', cta: '看我怎麼帶' },
     { ability: '從 0 做到有人用', value: 25, suffix: 'k+', unit: '位', desc: 'Woohop 累計使用者，每月 10k+ 位活躍（截至 2026/12）', href: '/work/web100/', cta: '看案例' },
+    { ability: '為產品結果負責', value: 500, suffix: '+', unit: '家', desc: 'BIRSE 累積電商客戶，年營收約百萬台幣', href: '/work/birse/', cta: '看案例' },
     { ability: '短時間完成改版', value: 2, suffix: '', unit: '個月', desc: '完成原本開發一年的 WMS 倉儲系統改版', href: '/work/wms/', cta: '看案例' },
-    { ability: '軟體產品經驗', value: 6, suffix: '', unit: '年', desc: 'B2B SaaS、電商、AI 與工業系統', href: '/experience/', cta: '看經歷' },
   ],
 };
 
@@ -45,21 +45,21 @@ export type Job = {
 export const experience: Job[] = [
   {
     period: '2026/6 — 現在',
-    title: '獨立產品開發（Woohop）',
+    title: '產品負責人（Woohop，帶三個 AI Agent）',
     company: '自由工作者',
     meta: '遠端',
-    summary: '一個人經營自己的產品 Woohop：從產品規劃、設計、開發到成長。另承接 UI/UX 設計案。',
+    summary: '一個人帶著三個 AI Agent，經營自己的產品 Woohop：從產品規劃、設計、開發到成長。另承接 UI/UX 設計案。',
     projects: [
       {
         name: '個人產品：Woohop 破冰遊戲工具箱',
         work: 'web100',
         points: [
-          '一人包辦產品規劃、UI/UX 設計、開發、數據分析與 Threads 社群經營',
+          '帶三個 AI Agent：開發、社群、數據各管一塊，先講好哪些事要問過我，做完跟我回報，方向和最後決定由我來',
+          '用 Notion 排每週任務、里程碑與檢查點，每項都寫目標和實際結果，Agent 的進度也回報在這裡',
           '產品規劃：設定成長目標，並拆成每季檢查點；每週排任務，到檢查點看數據決定下一步',
           '設計與開發：用 Claude Code 做出多人房間型遊戲，掃 QR code 就能加入，支援 8 種語言；從遊戲合集改版成給帶領者用的破冰工具箱',
           '數據與成長：串接 GA4 自動產出週報，追蹤主持人數、搜尋流量與社群導流；累計 25k+ 位使用者、每月 10k+ 位活躍使用者（截至 2026/12）',
-          '社群經營：一週發 5～6 篇 Threads，自己做自動排程發文工具，連結帶 UTM 追蹤導流成效',
-          'AI 工作流程：把開發、社群、數據分給三個 AI 助理，進度統一回報到 Notion，我負責審核與決策',
+          '社群經營：自己做 Threads 自動排程發文工具，用 UTM 追蹤導流成效，並依數據調整發文頻率',
         ],
       },
     ],
@@ -175,6 +175,16 @@ export const education = [
 
 export const skills = [
   {
+    name: 'AI Agent 管理',
+    desc: '講好每個 Agent 做什麼、哪些事要先問過我，做完要回報。出錯了，就把規則補清楚。',
+    tags: ['分工', '權限', '驗收', '回報流程'],
+  },
+  {
+    name: '用 AI 做產品',
+    desc: '先和 AI 討論規則、寫成規格，再交給 Claude Code 實作，最後由我測試驗收。也用 NotebookLM、Gemini 整理資料和做研究。',
+    tags: ['Claude Code', 'MCP', 'Gemini', 'NotebookLM'],
+  },
+  {
     name: '產品規劃',
     desc: '訪談需求、分析競品、畫流程、寫規格，把模糊的想法變成工程師可以直接開發的文件。',
     tags: ['競品分析', '規格撰寫', '使用者測試'],
@@ -186,8 +196,8 @@ export const skills = [
   },
   {
     name: '團隊協作',
-    desc: '用 GitHub Issue 追蹤需求，熟悉 Scrum 流程。',
-    tags: ['Scrum', 'JIRA', 'GitHub'],
+    desc: '用 GitHub Issue 追蹤需求，用 Notion 管里程碑和每週進度，熟悉 Scrum 流程，也用過 Jira。',
+    tags: ['Notion', 'GitHub', 'Scrum', 'Jira'],
   },
   {
     name: '懂技術',
@@ -198,11 +208,6 @@ export const skills = [
     name: 'UI/UX 設計',
     desc: '從線框圖、原型到設計規範，擅長 B2B 系統、電商與金融產品。',
     tags: ['Figma', 'Prototype', 'Design System'],
-  },
-  {
-    name: '用 AI 做產品',
-    desc: '先和 AI 討論規則、寫成規格，再交給 Claude Code 實作，最後由我測試驗收。也用 NotebookLM、Gemini 整理資料和做研究。',
-    tags: ['Claude Code', 'Gemini', 'NotebookLM', 'MCP'],
   },
 ];
 
@@ -223,6 +228,7 @@ export const about: AboutSection[] = [
     heading: '關於我',
     body: [
       '我是張品妏（Wen），UX 出身的產品經理，有 6 年軟體產品經驗。做過 B2B SaaS、電商、AI、金融科技和工業設備等產業的產品，擅長從客戶問題判斷優先順序、撰寫產品規格，並與工程、行銷、業務團隊合作上線。',
+      '現在我帶著開發、社群、數據三個 AI Agent，經營自己的產品 Woohop。帶 AI 和做產品很像：先講清楚要做什麼、什麼不能做，再看結果調整。我希望把這套做法帶進團隊，成為管理 AI Agent 的人。',
     ],
   },
   {
@@ -234,6 +240,7 @@ export const about: AboutSection[] = [
   {
     heading: '我的工作方式',
     points: [
+      { title: '先講好 AI 能做什麼、不能做什麼', text: '要上線、要發文，都得先問過我。沒有數字就說沒有，不能編。' },
       { title: '先找出真正的問題', text: '先釐清目標使用者和要解決的問題，再和團隊決定做什麼、先不做什麼。' },
       { title: '規格寫到工程師能直接開發', text: '流程、規則和元件都整理清楚，減少來回溝通。我也懂前端，能直接和工程師討論做法。' },
       { title: '投入開發前，先用原型驗證', text: '用 Figma 和 Claude Code 快速做出原型，先確認方向再請團隊投入資源。' },
@@ -243,12 +250,12 @@ export const about: AboutSection[] = [
   },
 ];
 
-// Home page: how I build products.
+// Home page: how I lead AI agents.
 export const method = [
-  { step: '找問題', desc: '從客戶回饋、競品和數據找出真正的問題' },
-  { step: '排優先', desc: '決定先服務誰、先做什麼' },
-  { step: '寫規格', desc: '把需求變成工程師能開發的流程與規格' },
-  { step: '看結果', desc: '上線後用數據決定下一步' },
+  { step: '先分工', desc: '講好每個 Agent 負責什麼，也講好什麼不能做' },
+  { step: '定目標', desc: '每件事先寫目標，排好什麼時候看成果' },
+  { step: '親自驗收', desc: '要上線、要發文，都得先給我看過' },
+  { step: '補規則', desc: '出錯了就找原因，把規則補清楚' },
 ];
 
 // For freelance clients: the /services/ page (kept online, not linked from the menus).

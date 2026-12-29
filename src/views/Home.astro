@@ -21,12 +21,12 @@ const featured = all.filter(w => w.data.featured).sort((a, b) => a.data.featured
     <div class="hero-mark" id="heroMark" aria-hidden="true"></div>
     <div class="hero-text">
       <p class="hero-name">{lang === 'zh' && <b>{profile.nameZh}</b>}<span>{profile.nameEn}</span></p>
-      <p class="hero-role">{t.heroRole}{lang === 'zh' && <span>Product Manager</span>}</p>
+      <p class="hero-role">{t.heroRole}<span>{lang === 'zh' ? '產品經理' : 'Product Manager'}</span></p>
       <h1>{clauses(profile.tagline).map(c => <span class="clause">{c}</span>)}</h1>
       <p class="hero-sub">{clauses(profile.subline).map(c => <span class="clause">{c}</span>)}</p>
       <div class="hero-cta">
-        <a class="btn primary" href={L('/work/birse/')}>{t.heroBirse} <span aria-hidden="true">→</span></a>
-        <a class="btn" href={L('/work/web100/')}>{t.heroWoohop} <span aria-hidden="true">→</span></a>
+        <a class="btn primary" href={L('/work/web100/')}>{t.heroWoohop} <span aria-hidden="true">→</span></a>
+        <a class="btn" href={L('/work/birse/')}>{t.heroBirse} <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </header>

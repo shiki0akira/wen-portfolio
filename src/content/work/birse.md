@@ -10,7 +10,7 @@ cover: /images/birse/appstore-zh.webp
 coverAlt: BIRSE 在 Shopify App Store 的頁面，有 Built for Shopify 徽章
 tags: [B2B SaaS, 產品負責人, Built for Shopify, 轉換率優化]
 order: 1
-featured: 1
+featured: 2
 metrics:
   - { value: "500+", label: 累積電商客戶 }
   - { value: "100+", label: 上線首年安裝商店 }

@@ -12,6 +12,11 @@ tags: [AI, 訂閱制, 資訊架構, B2C]
 order: 1.5
 links:
   - { label: BigGo 財經, href: "https://finance.biggo.com.tw/" }
+brief:
+  problem: "財經新聞太多、太快，看完還是不懂；而 AI 每次回答都有成本。"
+  role: "UX 設計師，負責首頁、內容互動，以及從 AI 詢問到付費方案的流程。"
+  decision: "AI 跟著使用者正在看的頁面走；用量直接顯示在輸入框旁，免費版也要真的能用。"
+  result: "完成 AI 詢問、排程通知、用量顯示到方案頁的完整流程，產品已上線。"
 ---
 
 ## 專案簡介

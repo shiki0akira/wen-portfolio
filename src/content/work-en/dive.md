@@ -7,6 +7,10 @@ coverAlt: Dive's project page on GitHub
 tags: [AI, Open source, MCP, Design system]
 metrics:
   - { value: "1.8k", label: GitHub stars }
+brief:
+  problem: "On its own, AI can only answer. It needs external tools to actually get things done."
+  role: "UX designer: reviewed user flows and helped align Dive and OAPhub on one design system."
+  result: "An open-source project with 1.8k stars and 170+ forks on GitHub."
 ---
 
 ## Overview

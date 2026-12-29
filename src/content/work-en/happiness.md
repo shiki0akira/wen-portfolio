@@ -10,6 +10,11 @@ metrics:
   - { value: "3 weeks", label: From spec to launch }
 links:
   - { label: Visit Happiness Simulator (in Chinese), href: "https://www.vibeweb100.com/happiness/zh-TW/" }
+brief:
+  problem: "With slides alone, people in a group course could only sit and listen, and some kept scrolling on their phones."
+  role: "Independent development: worked out the rules with AI, wrote the spec, had Claude Code build it, then tested and signed off myself."
+  decision: "Make the phone part of the session: everyone chooses on their own phone, and the results show up live on the big screen."
+  result: "From spec to launch in about 3 weeks, with 7 levels; people were more focused and discussions livelier."
 ---
 
 ## Overview

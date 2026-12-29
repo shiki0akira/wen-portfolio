@@ -14,6 +14,10 @@ metrics:
   - { value: "1.8k", label: GitHub Stars }
 links:
   - { label: GitHub, href: "https://github.com/OpenAgentPlatform/Dive" }
+brief:
+  problem: "AI 本身只會回答，要接上外部工具，才能真的幫忙做事。"
+  role: "UX 設計師，協助檢視使用流程，並參與 Dive 與 OAPhub 設計規範的統一。"
+  result: "開源專案在 GitHub 上有 1.8k 顆星、170+ 次 fork。"
 ---
 
 ## 專案簡介

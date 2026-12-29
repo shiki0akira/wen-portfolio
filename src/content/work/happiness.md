@@ -14,6 +14,11 @@ metrics:
   - { value: "3 週", label: 從規格到上線 }
 links:
   - { label: 前往幸福模擬器, href: "https://www.vibeweb100.com/happiness/zh-TW/" }
+brief:
+  problem: "團體課程只用投影片，參加者只能坐著聽，有些人會一直低頭滑手機。"
+  role: "獨立開發：和 AI 討論規則、寫成規格，交給 Claude Code 實作，最後由我測試驗收。"
+  decision: "讓手機變成參與的工具：每個人用自己的手機做選擇，結果即時出現在大螢幕上。"
+  result: "約 3 週從規格到上線，共 7 關；參加者更專注，討論也更熱絡。"
 ---
 
 ## 專案簡介

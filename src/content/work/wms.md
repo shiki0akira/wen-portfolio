@@ -10,7 +10,7 @@ cover: /images/wms/rwd-mockup.webp
 coverAlt: WMS 倉儲系統的電腦版與手機版畫面
 tags: [B2B, 設計系統, RWD, 資訊架構]
 order: 5
-featured: 3
+featured: 5
 industrial: true
 brief:
   problem: "功能越加越多，畫面太亂；現場人員在倉庫走動，卻只能回到電腦前操作。"
